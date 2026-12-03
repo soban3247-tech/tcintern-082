@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+students_data.json
+students_data.json.tmp
