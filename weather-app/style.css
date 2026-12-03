@@ -1,0 +1,543 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#eef4ff;
+    color:#222;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    transition:.3s;
+}
+
+
+
+body.dark{
+    background:#101828;
+    color:#ffffff;
+}
+
+
+.wrapper{
+    width:100%;
+    max-width:900px;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 12px 35px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+body.dark .wrapper{
+    background:#1d2939;
+}
+
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:40px;
+    color:#2563eb;
+    margin-bottom:5px;
+}
+
+body.dark .header h1{
+    color:#60a5fa;
+}
+
+.header p{
+    color:#666;
+}
+
+body.dark .header p{
+    color:#d0d5dd;
+}
+
+
+.search-section{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.search-input-wrapper{
+    position:relative;
+    flex:1;
+}
+
+.search-section input{
+    width:100%;
+    padding:15px;
+    border:2px solid #d0d5dd;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.search-section input:focus{
+    border-color:#2563eb;
+}
+
+body.dark .search-section input{
+    background:#344054;
+    color:white;
+    border:none;
+}
+
+.search-section button{
+    width:150px;
+    padding:15px 0;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.search-section button:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+}
+
+.search-section button:hover{
+    background:#1d4ed8;
+}
+
+
+.suggestions-list{
+    list-style:none;
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    right:0;
+    background:white;
+    border:1px solid #d0d5dd;
+    border-radius:12px;
+    box-shadow:0 12px 25px rgba(0,0,0,.12);
+    max-height:260px;
+    overflow-y:auto;
+    z-index:20;
+}
+
+.suggestions-list[hidden]{
+    display:none;
+}
+
+body.dark .suggestions-list{
+    background:#1d2939;
+    border-color:#475467;
+}
+
+.suggestions-list li{
+    padding:12px 16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.suggestions-list li:not(:last-child){
+    border-bottom:1px solid #eef4ff;
+}
+
+body.dark .suggestions-list li:not(:last-child){
+    border-bottom:1px solid #344054;
+}
+
+.suggestions-list li:hover,
+.suggestions-list li.highlighted{
+    background:#eff6ff;
+}
+
+body.dark .suggestions-list li:hover,
+body.dark .suggestions-list li.highlighted{
+    background:#344054;
+}
+
+.suggestions-list li .suggestion-region{
+    color:#666;
+    font-size:13px;
+    margin-left:6px;
+}
+
+body.dark .suggestions-list li .suggestion-region{
+    color:#98a2b3;
+}
+
+.suggestions-list li.suggestion-status{
+    cursor:default;
+    color:#666;
+    text-align:center;
+    font-size:14px;
+}
+
+body.dark .suggestions-list li.suggestion-status{
+    color:#98a2b3;
+}
+
+.suggestions-list li.suggestion-status:hover{
+    background:transparent;
+}
+
+
+.unit-toggle{
+    display:flex;
+    border:2px solid #d0d5dd;
+    border-radius:12px;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+body.dark .unit-toggle{
+    border-color:#475467;
+}
+
+.unit-btn{
+    border:none;
+    background:transparent;
+    color:#666;
+    width:52px;
+    padding:0 8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.2s;
+}
+
+body.dark .unit-btn{
+    color:#d0d5dd;
+}
+
+.unit-btn.active{
+    background:#2563eb;
+    color:white;
+}
+
+.unit-btn:hover:not(.active){
+    background:#dbeafe;
+}
+
+body.dark .unit-btn:hover:not(.active){
+    background:#344054;
+}
+
+#historyList li.active{
+    background:#2563eb;
+    color:white;
+}
+
+body.dark #historyList li.active{
+    background:#2563eb;
+}
+
+.theme-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:22px;
+    background:#2563eb;
+    color:white;
+    transition:.3s;
+}
+
+.theme-btn:hover{
+    transform:rotate(180deg);
+}
+
+
+.loading{
+    display:none;
+    text-align:center;
+    margin:25px 0;
+}
+
+.spinner{
+    width:45px;
+    height:45px;
+    margin:auto;
+    border:5px solid #ddd;
+    border-top:5px solid #2563eb;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+.loading p{
+    margin-top:12px;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+.error{
+    text-align:center;
+    color:#dc2626;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.error:empty{
+    margin-bottom:0;
+}
+
+.weather-card{
+    display:none;
+    border:2px solid #dbeafe;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+    animation:fade .4s ease;
+}
+
+body.dark .weather-card{
+    border:2px solid #475467;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.weather-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.weather-info h2{
+    font-size:30px;
+}
+
+.weather-info p{
+    margin:10px 0;
+    color:#666;
+}
+
+body.dark .weather-info p{
+    color:#d0d5dd;
+}
+
+.weather-info h1{
+    font-size:60px;
+    color:#2563eb;
+}
+
+body.dark .weather-info h1{
+    color:#60a5fa;
+}
+
+.weather-icon #weatherIcon{
+    display:block;
+    font-size:88px;
+    line-height:1;
+}
+
+
+.details-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.detail-box{
+    background:#eff6ff;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+body.dark .detail-box{
+    background:#344054;
+}
+
+.detail-box h4{
+    margin-bottom:12px;
+    color:#2563eb;
+}
+
+body.dark .detail-box h4{
+    color:#93c5fd;
+}
+
+.detail-box p{
+    font-size:22px;
+    font-weight:600;
+}
+
+
+.history{
+    border-top:1px solid #ddd;
+    padding-top:25px;
+}
+
+body.dark .history{
+    border-color:#475467;
+}
+
+.history-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.history-header button{
+    border:none;
+    background:#ef4444;
+    color:white;
+    padding:8px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.history-header button:hover{
+    background:#dc2626;
+}
+
+#historyList{
+    list-style:none;
+}
+
+#historyList li{
+    background:#f8fafc;
+    padding:14px;
+    margin-bottom:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:500;
+}
+
+body.dark #historyList li{
+    background:#344054;
+}
+
+#historyList li:hover{
+    background:#dbeafe;
+}
+
+body.dark #historyList li:hover{
+    background:#475467;
+}
+
+@media(max-width:700px){
+
+    .wrapper{
+        padding:25px;
+    }
+
+    .search-section{
+        flex-direction:column;
+    }
+
+    .search-input-wrapper{
+        width:100%;
+    }
+
+    .search-section button{
+        width:100%;
+    }
+
+    .weather-top{
+        flex-direction:column-reverse;
+        text-align:center;
+    }
+
+    .details-grid{
+        grid-template-columns:1fr;
+    }
+
+    .weather-info h1{
+        font-size:48px;
+    }
+
+    .weather-icon #weatherIcon{
+        font-size:72px;
+        margin-bottom:15px;
+    }
+
+}
+
+.data-credit{
+    margin-top:18px;
+    text-align:center;
+    font-size:13px;
+    color:#667085;
+}
+
+.data-credit a{
+    color:#2563eb;
+}
+
+body.dark .data-credit{
+    color:#d0d5dd;
+}
+
+.search-section .unit-toggle{
+    width:max-content;
+    align-self:center;
+}
+
+.search-section .unit-toggle .unit-btn{
+    width:52px;
+    padding:0 8px;
+    background:transparent;
+    color:#666;
+}
+
+.search-section .unit-toggle .unit-btn.active{
+    background:#2563eb;
+    color:white;
+}
+
+body.dark .search-section .unit-toggle .unit-btn:not(.active){
+    color:#d0d5dd;
+}
+
+@media(max-width:450px){
+
+    .header h1{
+        font-size:30px;
+    }
+
+    .theme-btn{
+        width:45px;
+        height:45px;
+        font-size:18px;
+    }
+
+}

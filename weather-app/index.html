@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Weather Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark mode">🌙</button>
+
+    <div class="wrapper">
+
+
+        <header class="header">
+            <h1>SkyCast</h1>
+            <p>Current Weather Dashboard</p>
+        </header>
+
+        <section class="search-section">
+
+            <div class="search-input-wrapper">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search any city..."
+                    autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-autocomplete="list"
+                    aria-controls="suggestionsList"
+                >
+
+                <ul id="suggestionsList" class="suggestions-list" hidden></ul>
+
+            </div>
+
+            <button id="searchBtn">
+                Search
+            </button>
+
+            <div class="unit-toggle" id="unitToggle">
+                <button id="unitC" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+                <button id="unitF" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+            </div>
+
+        </section>
+
+        <div id="inputError" class="error" aria-live="polite"></div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Getting latest weather...</p>
+        </div>
+
+        <div id="errorMessage" class="error" aria-live="polite"></div>
+
+        <section id="weatherCard" class="weather-card">
+
+            <div class="weather-top">
+
+                <div class="weather-info">
+
+                    <h2 id="cityName">City Name</h2>
+
+                    <p id="condition">
+                        Weather Condition
+                    </p>
+
+                    <h1 id="temperature">
+                        --°C
+                    </h1>
+
+                </div>
+
+                <div class="weather-icon">
+
+                    <span id="weatherIcon" role="img" aria-label="Weather condition">☀️</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <h4>Humidity</h4>
+
+                    <p id="humidity">
+                        --
+                    </p>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <h4>Wind Speed</h4>
+
+                    <p id="wind">
+                        --
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="history">
+
+            <div class="history-header">
+
+                <h3>Recent Searches</h3>
+
+                <button id="clearHistory">
+                    Clear
+                </button>
+
+            </div>
+
+            <ul id="historyList"></ul>
+
+        </section>
+
+        <p class="data-credit">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+
+    </div>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
