@@ -1,0 +1,476 @@
+@font-face {
+    font-family: 'Netflix Sans';
+    font-weight: 300;
+    src: url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Lt.woff2) format('woff2'), url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Lt.woff) format('woff')
+}
+
+@font-face {
+    font-family: 'Netflix Sans';
+    font-weight: 400;
+    src: url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Rg.woff2) format('woff2'), url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Rg.woff) format('woff')
+}
+
+@font-face {
+    font-family: 'Netflix Sans';
+    font-weight: 500;
+    src: url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff2) format('woff2'), url(https://assets.nflxext.com/ffe/siteui/fonts/netflix-sans/v3/NetflixSans_W_Md.woff) format('woff');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+    font-family: 'Netflix Sans', 'Helvetica Neue', 'Segoe UI', Roboto, Ubuntu, sans-serif;
+    min-width: 320px;
+}
+
+body,
+html {
+    background-color: #000000;
+    color: #FFFFFF;
+    height: 100%;
+}
+
+body .backimg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.85)), url('bg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top left;
+
+}
+
+header {
+    box-shadow: inset 0px 35px 30px 0px black;
+}
+
+header img {
+    height: 2.5rem;
+    opacity: 0.89;
+}
+
+body .backimg header a {
+    background-color: rgba(255, 0, 0, 0.9);
+    font-size: 0.89rem;
+    min-width: 4.8rem;
+    max-height: 1.97rem;
+    font-weight: 500;
+}
+
+body .backimg .curve-container {
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    position: relative;
+    height: 4.05rem;
+    z-index: 1;
+}
+
+body .backimg .curve-container .curve {
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+}
+
+body .backimg .curve-container .curve .curve-gradient {
+    -webkit-text-size-adjust: 100%;
+    box-sizing: border-box;
+    position: absolute;
+    height: 170px;
+    top: 0;
+    margin: auto;
+    display: flex;
+    -webkit-box-align: center;
+    align-items: center;
+    border: solid .25rem transparent;
+    border-top-left-radius: 50% 100%;
+    border-top-right-radius: 50% 100%;
+    border-bottom: none;
+    background: radial-gradient(50% 500% at 50% -420%,rgba(39, 82, 255, 0.438) 76%,
+    rgba(0, 0, 0, 0.1) 95%), black;
+    background-clip: padding-box;
+    width: 200%;
+    left: -50%;
+}
+
+body .backimg .curve-container .curve .curve-gradient::before {
+    -webkit-text-size-adjust: 100%;
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    margin-top: -.25rem;
+    border-radius: inherit;
+    background: linear-gradient(to right, rgba(33, 13, 22, 1) 25%, rgba(184, 40, 105, 1), rgba(229, 9, 20, 1), rgba(184, 40, 105, 1), rgba(33, 13, 22, 1) 75%);
+}
+
+
+.trending {
+    position: relative;
+    width: 100%;
+    height: 310px;
+}
+
+.trending h4 {
+    position: relative;
+    padding-left: 160px;
+    font-size: 24px;
+    height: 32px;
+    z-index: 6;
+}
+
+.trending .scrollmenu {
+    overflow-x: auto;
+    overflow-y: hidden;
+    left: 150px;
+    top: 13px;
+    width: 75%;
+    height: 260px;
+    scrollbar-width: none;
+}
+
+.trending .scrollmenu ul {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    left: 20px;
+    gap: 45px;
+    height: 100%;
+    list-style: none;
+}
+
+.trending .scrollmenu ul li {
+    position: relative;
+    top: 10px;
+    width: 180px;
+    height: 250px;
+}
+
+.trending .scrollmenu ul li a {
+    display: flex;
+    background-image: url(movie.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 4px;
+    width: 180px;
+    height: 250px;
+    z-index: 2;
+}
+
+.trending .scrollmenu ul li a div {
+    height: 100%;
+    width: 100%;
+}
+
+.trending .scrollmenu ul li a div::after {
+    content: attr(data-number);
+    position: relative;
+    top: 120px;
+    left: -20px;
+    font-size: 100px;
+    font-weight: bold;
+    color: rgba(8, 0, 0, 0.940);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.795);
+    z-index: 10;
+}
+
+/* Reason Cards */
+.reason-card {
+    background: linear-gradient(140deg, #192247 0%, #210e17 96%);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 300px;
+    position: relative;
+}
+
+.card-icon1 {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 55px;
+    background-image: url('card1.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card-icon2 {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 65px;
+    height: 68px;
+    background-image: url('card2.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card-icon3 {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background-image: url('card3.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card-icon4 {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background-image: url('card4.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* FAQ Styling */
+.faq-item {
+    background-color: #2d2d2d;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.faq-item summary {
+    padding: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    color: white;
+    background-color: #2d2d2d;
+    transition: background-color 0.3s ease;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+    content: "×";
+    transform: rotate(45deg);
+}
+
+.faq-item summary:hover {
+    background-color: #4b4b4b;
+}
+
+.faq-item p {
+    padding: 18px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: white;
+    background-color: #2d2d2d;
+    margin: 0;
+    border-top: 1px solid #444;
+}
+
+/* Language Selector */
+.form-select {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.form-select:focus {
+    background-color: rgba(0, 0, 0, 0.7);
+    border-color: white;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.form-select option {
+    background-color: #000;
+    color: white;
+}
+
+/* Scrollbar Styling */
+.d-flex.overflow-auto::-webkit-scrollbar {
+    display: none;
+}
+
+.d-flex.overflow-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hover Effects */
+.trending-card:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.reason-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Additional Netflix-specific styling */
+.btn-danger {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+
+.btn-danger:hover {
+    background-color: rgba(255, 0, 0, 0.62);
+}
+
+
+footer a:hover {
+    color: white !important;
+    transition: color 0.3s ease;
+}
+
+/* Prevent the demo layout from overflowing narrow screens. */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.backimg > header .row,
+.backimg > section .row {
+    max-width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.backimg > section .col-12 {
+    max-width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.backimg > section h1 {
+    max-width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    font-size: clamp(2rem, 7vw, 3.7rem) !important;
+    line-height: 1.12;
+    letter-spacing: 0 !important;
+}
+
+.backimg > section form {
+    max-width: 640px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.trending {
+    height: auto;
+    padding: 2rem clamp(1rem, 4vw, 2rem);
+}
+
+.trending h4 {
+    height: auto;
+    padding-left: 0;
+    margin-bottom: 1rem;
+}
+
+.trending .scrollmenu {
+    position: static !important;
+    width: 100%;
+    height: auto;
+    padding: .5rem 1rem 1.5rem;
+}
+
+.trending .scrollmenu ul {
+    position: static;
+    width: max-content;
+    height: auto;
+    gap: 1.25rem;
+    padding-left: 0;
+}
+
+.trending .scrollmenu ul li {
+    top: 0;
+    flex: 0 0 180px;
+}
+
+.moreReasonsToJoin .container > h4 {
+    padding-left: 0 !important;
+}
+
+@media (max-width: 600px) {
+    .backimg > section,
+    .backimg > section .row,
+    .backimg > section .col-12,
+    .backimg > section form {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .backimg > section h1 {
+        margin-top: 1.5rem !important;
+    }
+
+    .backimg > section .form-floating {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+.backimg .brand-logo {
+    width: clamp(110px, 16vw, 180px);
+    height: auto;
+}
+
+.backimg .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    max-width: 900px;
+    padding: 3rem 1rem 6rem;
+    color: #fff;
+}
+
+.backimg .hero-content h1 {
+    width: 100%;
+    max-width: 850px;
+    font-size: clamp(2rem, 6vw, 4rem) !important;
+    line-height: 1.1;
+    margin: 0 auto !important;
+}
+
+.backimg .hero-content h2,
+.backimg .hero-content p {
+    color: #fff;
+}
+
+.backimg .hero-content form {
+    width: 100%;
+    max-width: 640px;
+}
+
+@media (max-width: 600px) {
+    .backimg .hero-content {
+        min-height: 520px;
+        padding: 3rem 1rem 5rem;
+    }
+}
