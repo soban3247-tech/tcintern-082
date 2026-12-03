@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Decorative background glow -->
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- ===== Header ===== -->
+    <header class="app-header">
+      <div class="logo-badge">
+        <span class="logo-badge__dot"></span>
+        AI
+      </div>
+      <h1 class="app-title">AI Prompt Playground</h1>
+      <p class="app-subtitle">
+        Draft, test, and organize your AI prompts in one clean workspace.
+        Type a prompt below, submit it, and watch your prompt history build up in real time.
+      </p>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main class="app-main">
+
+      <!-- Prompt input card -->
+      <section class="card prompt-card" aria-labelledby="prompt-heading">
+        <div class="card-header">
+          <h2 id="prompt-heading" class="card-title">
+            <span class="card-title__icon">✦</span>
+            Compose Prompt
+          </h2>
+          <span class="badge">Draft</span>
+        </div>
+
+        <form id="prompt-form" class="prompt-form" novalidate>
+          <label for="prompt-input" class="field-label">Your prompt</label>
+
+          <textarea
+            id="prompt-input"
+            class="prompt-input"
+            placeholder="e.g. Write a short poem about the northern lights..."
+            rows="6"
+            maxlength="500"
+          ></textarea>
+
+          <div class="field-meta">
+            <span id="error-message" class="error-message" role="alert"></span>
+            <span id="char-counter" class="char-counter">0 / 500</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn--primary">
+              <span id="btn-text">Submit Prompt</span>
+              <span id="btn-spinner" class="spinner" hidden></span>
+            </button>
+            <button type="button" id="clear-input-btn" class="btn btn--ghost">
+              Clear
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Prompt history card -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-header">
+          <h2 id="history-heading" class="card-title">
+            <span class="card-title__icon">🕘</span>
+            Prompt History
+          </h2>
+          <div class="card-header__actions">
+            <span id="history-count" class="badge badge--muted">0 prompts</span>
+            <button type="button" id="clear-history-btn" class="btn btn--danger-ghost">
+              Clear History
+            </button>
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <!-- Empty state (shown/hidden via JS) -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-state__icon">🗒️</div>
+            <p class="empty-state__title">No prompts yet</p>
+            <p class="empty-state__subtitle">Submitted prompts will appear here as cards.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with HTML, CSS &amp; vanilla JavaScript — no frameworks, no dependencies.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
