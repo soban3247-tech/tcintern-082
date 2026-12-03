@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime data and logs
+*.log
+expenses.json
+students_data.json
+*.sqlite
+*.db
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
